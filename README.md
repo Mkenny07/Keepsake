@@ -1,30 +1,30 @@
+# SOUL — Audio-only listening prototype
 
-# Keepsake
+SOUL is a Reels-inspired audio-only listening space about human life: loneliness, relationships, family, pressure, purpose, identity, grief, growth, hope and everyday experiences. It deliberately contains no photo or video posts.
 
-An anonymous space for memories, confessions, reflection, and meaningful human connection.
+## Current release: private local preview
 
-## About
+This is a hand-coded static front-end prototype. It includes:
+- responsive liquid-glass listening feed with topic filtering;
+- three clearly labelled fictional scripts, spoken by browser speech synthesis;
+- captions that highlight words as the demo voice speaks;
+- browser microphone recording and audio file selection;
+- editable transcript, topic selection and private local drafts;
+- local-only comments, care reactions, bookmarks and report-flow examples;
+- care guidelines and crisis-support signposting.
 
-Keepsake is an experimental social platform built around emotional expression, personal reflection, and meaningful conversations.
+## Important limits
 
-## Current Status
+**This is not yet a public multi-user community.** It does not have working user accounts, shared cloud audio, server-side moderation, moderator access, speech-to-text alignment, or cross-device syncing. Personal recordings and interactions stay in the current browser profile using IndexedDB/local storage. Reports do not go to moderators. Do not use this preview to collect public submissions or sensitive recordings.
 
-Early prototype. The current version stores data locally in the browser and does not yet support real multi-user interaction.
+Browser speech recognition for a draft transcript is an optional browser capability and may not be available in all browsers. The included demo recordings are synthetic browser speech reading fictional text, not real user testimony.
 
-## Built With
+## Run locally
 
-- HTML
-- CSS
-- JavaScript
+Open `index.html` in a recent browser. Microphone access requires HTTPS or localhost and explicit permission.
 
-## Running Locally
+## Production work still required
 
-Open `index.html` in your browser.
+Before opening public submissions: connect verified authentication, private audio storage, database-backed profiles/posts/comments, server-side file signature and duration checks, short-lived playback URLs for approved posts, human moderation and appeals, server-side rate limits/abuse controls, block/delete/export workflows, retention policy, privacy contact, age-gate process and tested Row Level Security. Never expose a storage service key to browser code. SOUL is peer listening, not therapy or emergency care.
 
-## Roadmap
-
-- [ ] Backend and user accounts
-- [ ] Shared posts and interactions
-- [ ] Community moderation
-- [ ] Real notifications
-- [ ] Improved privacy and security and more to come
+For urgent help, users should contact local emergency services. Country-specific helplines can be found at https://findahelpline.com/.
