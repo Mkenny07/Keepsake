@@ -160,7 +160,7 @@ const durations={a:18,b:15,c:13};
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('Browser storage is full. Delete an old note first.')}};
 function toast(s){const el=$('#toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2500)}
 function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function name(){ $('#sideName').textContent=state.name;$('#sideAvatar').textContent=state.name[0].toUpperCase();$('#topAvatar').textContent=state.name[0].toUpperCase() }
+function name(){ $('#sideName').textContent=state.name;$('#sideAvatar').textContent=state.name[0].toUpperCase() }
 function route(next){if(next==='record'){open('recordModal');return}view=next;$$('.view').forEach(x=>x.classList.toggle('active',x.id===next));$$('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===next));$('#context').textContent=next==='listen'?'A quieter corner of the internet.':next==='space'?'Only you can see what lives here.':'A little care makes a place feel safe.';if(next==='space')renderSpace();window.scrollTo({top:0,behavior:'smooth'})}
 function open(id){$('#'+id).hidden=false;document.body.style.overflow='hidden'}
 function close(id){$('#'+id).hidden=true;if(!$$('.backdrop:not([hidden])').length)document.body.style.overflow='';if(id==='recordModal'&&mediaRecorder&&mediaRecorder.state!=='inactive')stopRecording()}
@@ -169,7 +169,7 @@ $$('[data-close]').forEach(b=>b.addEventListener('click',()=>close(b.dataset.clo
 $$('.backdrop').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)close(b.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.backdrop:not([hidden])').forEach(b=>close(b.id))});
 $('#dismiss').onclick=()=>$('.preview').remove();
-$('#rename').onclick=$('#topAvatar').onclick=()=>{const v=prompt('Choose a pseudonym (2–24 characters). Avoid your full name.',state.name==='You, here'?'':state.name);if(v===null)return;const s=v.replace(/[<>]/g,'').trim().slice(0,24);if(s.length<2)return toast('Choose at least two characters.');state.name=s;persist();name()};
+$('#rename').onclick=()=>{const v=prompt('Choose a pseudonym (2–24 characters). Avoid your full name.',state.name==='You, here'?'':state.name);if(v===null)return;const s=v.replace(/[<>]/g,'').trim().slice(0,24);if(s.length<2)return toast('Choose at least two characters.');state.name=s;persist();name()};
 $('#theme').onclick=()=>{document.body.classList.toggle('light');state.theme=document.body.classList.contains('light')?'light':'dark';persist()};
 if(state.theme==='light')document.body.classList.add('light');name();
 function setWords(card){const p=$('.caption-text',card);p.innerHTML='';(p.dataset.script||'').split(/\s+/).forEach((w,i)=>{const s=document.createElement('span');s.className='word';s.textContent=w+(i===0?'':' ');p.append(s)})}
